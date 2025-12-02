@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iflow-mcp_text-to-sql-mcp-server"
+version = "0.1.0"
+description = "一个基于 FastMCP 框架的安全数据库查询 MCP 服务，用于数据库查询和分析。"
+authors = [
+    {name = "tmstack", email = "tmstack@example.com"}
+]
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "fastmcp==2.10.6",
+    "python-dotenv==1.1.0", 
+    "mysql-connector-python==8.2.0",
+    "uvicorn==0.24.0"
+]
+
+[project.scripts]
+text-to-sql-mcp-server = "src.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.md", "*.txt", "*.sql"]

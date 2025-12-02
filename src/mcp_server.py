@@ -236,7 +236,8 @@ async def health_check(ctx: Context) -> Dict[str, Any]:
         }
 
 
-if __name__ == "__main__":
+def main():
+    """主函数入口"""
     # 从环境变量获取配置
     host = os.getenv('MCP_HOST', '127.0.0.1')
     port = int(os.getenv('MCP_PORT', 8000))
@@ -251,4 +252,7 @@ if __name__ == "__main__":
     print(f"   - execute_sql_query: 执行SQL查询")
     print(f"   - generate_sql_from_question: 自然语言生成SQL")
     print(f"   - analyze_query_result: 查询结果分析")
-    mcp.run(transport="streamable-http", host=host, port=port)
+    mcp.run(transport="stdio")
+
+if __name__ == "__main__":
+    main()
